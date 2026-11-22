@@ -1,18 +1,30 @@
 class Word {
   color col;
-  float x;
-  float y;
+  PVector pos;
+  PVector vel;
   String content;
 
-  Word(String _content, float _x, float _y, color _col) {
+  Word(String _content, PVector _pos, PVector _vel, color _col) {
     content = _content;
-    x = _x;
-    y = _y;
+    pos = _pos;
+    vel = _vel;
     col = _col;
   }
 
   void render() {
     fill(col);
-    text(content, x, y);
+    text(content, pos.x, pos.y);
+  }
+
+  void update() {
+    pos.add(vel);
+
+    if (pos.y > height){
+        pos.y = 0;
+    }
+
+    if (pos.y < 0){
+        pos.y = height;
+    }
   }
 }
