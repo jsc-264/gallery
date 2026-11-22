@@ -6,11 +6,13 @@ Word[] sentence;
 void setup() {
   size(500, 500);
   textAlign(CENTER, CENTER);
+  blendMode(MULTIPLY);
+
   palette = new color[3];
   palette[0] = color(200, 0, 0, 99);
   palette[1] = color(0, 0, 200, 99);
   palette[2] = color(200, 200, 0, 99);
-//   palette[3] = color(0);
+  //   palette[3] = color(0);
 
   font = createFont("./Coolvetica Rg.otf", 128);
   textFont(font);
