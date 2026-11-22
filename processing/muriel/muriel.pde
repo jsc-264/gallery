@@ -3,16 +3,26 @@ color[] palette;
 
 Word[] sentence;
 
+int alpha = 99;
+boolean recording = false;
+
 void setup() {
   size(500, 500);
   textAlign(CENTER, CENTER);
   blendMode(MULTIPLY);
 
-  palette = new color[3];
-  palette[0] = color(200, 0, 0, 99);
-  palette[1] = color(0, 0, 200, 99);
-  palette[2] = color(200, 200, 0, 99);
-  palette[3] = color(0, 99);
+  palette = new color[7];
+  for (int i = 0; i < palette.length; i++) {
+    palette[i] = color(random(255), random(255), random(255));
+  }
+  // palette[0] = color(200, 0, 0, alpha); // red
+  // palette[1] = color(0, 200, 0, alpha); // green
+  // palette[2] = color(0, 0, 200, alpha); // blue
+  // palette[3] = color(0, 200, 200, alpha); // cyan
+  // palette[4] = color(200, 0, 200, alpha); // magenta
+  // palette[5] = color(200, 200, 0, alpha); // yellow
+  // palette[6] = color(0, 0, 0, alpha); // black
+
 
   font = createFont("./Coolvetica Rg.otf", 128);
   textFont(font);
@@ -38,9 +48,11 @@ void draw() {
     w.render();
   }
 
-  saveFrame("gif/muriel-###.png");
+  if (recording) {
+    saveFrame("gif/muriel-###.png");
 
-  if (sentence[0].pos.y == height/2){
-    exit();
+    if (sentence[0].pos.y == height/2) {
+      exit();
+    }
   }
 }
