@@ -25,7 +25,7 @@ void setup() {
     } else {
       dir = -(i+1);
     }
-    sentence[i] = new Word("MURIEL", new PVector(width/2, height/2), new PVector(0, dir), palette[i]);
+    sentence[i] = new Word("MURIEL", new PVector(width/2, height/2+1), new PVector(0, dir), palette[i]);
   }
 }
 
@@ -36,5 +36,9 @@ void draw() {
     Word w = sentence[i];
     w.update();
     w.render();
+  }
+
+  if (sentence[0].pos.y == height/2){
+    noLoop();
   }
 }
