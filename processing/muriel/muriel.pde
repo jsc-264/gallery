@@ -29,13 +29,15 @@ void setup() {
 
   sentence = new Word[palette.length];
   for (int i = 0; i < palette.length; i++) {
-    int dir;
+    int dirX, dirY;
     if (i % 2 == 0) {
-      dir = i+1;
+      dirX = i+1;
+      dirY = -(i-1);
     } else {
-      dir = -(i+1);
+      dirX = -(i+1);
+      dirY = i-1;
     }
-    sentence[i] = new Word("MURIEL", new PVector(width/2, height/2+1), new PVector(0, dir), palette[i]);
+    sentence[i] = new Word("MURIEL", new PVector(width/2, height/2+1), new PVector(dirX, dirY), palette[i]);
   }
 }
 
