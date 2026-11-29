@@ -1,7 +1,7 @@
 #include "ofApp.h"
 
 //--------------------------------------------------------------
-void ofApp::setup(){
+void ofApp::setup() {
     ofBackground(0, 0, 0);
     camWidth = 640;
     camHeight = 480;
@@ -10,20 +10,39 @@ void ofApp::setup(){
 
     vidGrabber.setup(camWidth, camHeight);
 
-    constantThreshold = 255/2;
+    constantThreshold = 255 / 2;
 }
 
 //--------------------------------------------------------------
-void ofApp::update(){
+void ofApp::update() {
     vidGrabber.update();
     frameData = vidGrabber.getPixels();
 
     ofColor pixCol;
+    // constant threshold
+    // for (int y = 0; y < frameData.getHeight(); y++) {
+    //     for (int x = 0; x < frameData.getWidth(); x++) {
+    //         pixCol = frameData.getColor(x, y);
+
+    //         if (pixCol.getBrightness() < constantThreshold){
+    //             pixCol = ofColor(0);
+    //         } else {
+    //             pixCol = ofColor(255);
+    //         }
+
+    //         frameData.setColor(x, y, pixCol);
+    //     }
+    // }
+
+    // random threshold
+    ofSetRandomSeed(1);
     for (int y = 0; y < frameData.getHeight(); y++) {
         for (int x = 0; x < frameData.getWidth(); x++) {
             pixCol = frameData.getColor(x, y);
 
-            if (pixCol.getBrightness() < constantThreshold){
+            randomThreshold = ofRandom(255);
+
+            if (pixCol.getBrightness() < randomThreshold) {
                 pixCol = ofColor(0);
             } else {
                 pixCol = ofColor(255);
@@ -37,11 +56,10 @@ void ofApp::update(){
 }
 
 //--------------------------------------------------------------
-void ofApp::draw(){
+void ofApp::draw() {
     frame.draw(0, 0, ofGetWidth(), ofGetHeight());
 }
 
 //--------------------------------------------------------------
-void ofApp::keyPressed(int key){
-
+void ofApp::keyPressed(int key) {
 }

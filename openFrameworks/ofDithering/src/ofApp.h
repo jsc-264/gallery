@@ -19,4 +19,9 @@ class ofApp : public ofBaseApp{
         ofTexture frame;
 
         int constantThreshold;
+        float randomThreshold;
+        float noiseThreshold;
+        int bayer2[2][2] = {
+            {0, 2},
+            {3, 1}};
 };
