@@ -35,14 +35,31 @@ void ofApp::update() {
     // }
 
     // random threshold
-    ofSetRandomSeed(1);
+    // ofSetRandomSeed(1);
+    // for (int y = 0; y < frameData.getHeight(); y++) {
+    //     for (int x = 0; x < frameData.getWidth(); x++) {
+    //         pixCol = frameData.getColor(x, y);
+
+    //         randomThreshold = ofRandom(255);
+
+    //         if (pixCol.getBrightness() < randomThreshold) {
+    //             pixCol = ofColor(0);
+    //         } else {
+    //             pixCol = ofColor(255);
+    //         }
+
+    //         frameData.setColor(x, y, pixCol);
+    //     }
+    // }
+
+    // noise threshold
     for (int y = 0; y < frameData.getHeight(); y++) {
         for (int x = 0; x < frameData.getWidth(); x++) {
             pixCol = frameData.getColor(x, y);
 
-            randomThreshold = ofRandom(255);
+            noiseThreshold = ofNoise(x/25.0f, y/25.0f) * 255;
 
-            if (pixCol.getBrightness() < randomThreshold) {
+            if (pixCol.getBrightness() < noiseThreshold) {
                 pixCol = ofColor(0);
             } else {
                 pixCol = ofColor(255);
