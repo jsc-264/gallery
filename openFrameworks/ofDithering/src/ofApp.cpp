@@ -70,13 +70,32 @@ void ofApp::update() {
     // }
 
     // bayer 2x2 threshold
+    // for (int y = 0; y < frameData.getHeight(); y++) {
+    //     for (int x = 0; x < frameData.getWidth(); x++) {
+    //         pixCol = frameData.getColor(x, y);
+
+    //         float bright = pixCol.getBrightness();
+    //         float t = bayer2[x % 2][y % 2];
+    //         float threshold = (t / 3.0f) * 255.0f;
+
+    //         if (bright < threshold) {
+    //             pixCol = ofColor(0);
+    //         } else {
+    //             pixCol = ofColor(255);
+    //         }
+
+    //         frameData.setColor(x, y, pixCol);
+    //     }
+    // }
+
+    // bayer 4x4
     for (int y = 0; y < frameData.getHeight(); y++) {
         for (int x = 0; x < frameData.getWidth(); x++) {
             pixCol = frameData.getColor(x, y);
 
             float bright = pixCol.getBrightness();
-            float t = bayer2[x % 2][y % 2];
-            float threshold = (t / 3.0f) * 255.0f;
+            float t = bayer4[x % 4][y % 4];
+            float threshold = (t / 15.0f) * 255.0f;
 
             if (bright < threshold) {
                 pixCol = ofColor(0);
