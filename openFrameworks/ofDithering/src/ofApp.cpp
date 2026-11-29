@@ -53,13 +53,32 @@ void ofApp::update() {
     // }
 
     // noise threshold
+    // for (int y = 0; y < frameData.getHeight(); y++) {
+    //     for (int x = 0; x < frameData.getWidth(); x++) {
+    //         pixCol = frameData.getColor(x, y);
+
+    //         noiseThreshold = ofNoise(x/25.0f, y/25.0f) * 255;
+
+    //         if (pixCol.getBrightness() < noiseThreshold) {
+    //             pixCol = ofColor(0);
+    //         } else {
+    //             pixCol = ofColor(255);
+    //         }
+
+    //         frameData.setColor(x, y, pixCol);
+    //     }
+    // }
+
+    // bayer 2x2 threshold
     for (int y = 0; y < frameData.getHeight(); y++) {
         for (int x = 0; x < frameData.getWidth(); x++) {
             pixCol = frameData.getColor(x, y);
 
-            noiseThreshold = ofNoise(x/25.0f, y/25.0f) * 255;
+            float bright = pixCol.getBrightness();
+            float t = bayer2[x % 2][y % 2];
+            float threshold = (t / 3.0f) * 255.0f;
 
-            if (pixCol.getBrightness() < noiseThreshold) {
+            if (bright < threshold) {
                 pixCol = ofColor(0);
             } else {
                 pixCol = ofColor(255);
