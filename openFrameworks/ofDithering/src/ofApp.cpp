@@ -9,6 +9,8 @@ void ofApp::setup(){
     vidGrabber.setVerbose(true);
 
     vidGrabber.setup(camWidth, camHeight);
+
+    constantThreshold = 255/2;
 }
 
 //--------------------------------------------------------------
@@ -16,10 +18,16 @@ void ofApp::update(){
     vidGrabber.update();
     frameData = vidGrabber.getPixels();
 
-        ofColor pixCol;
+    ofColor pixCol;
     for (int y = 0; y < frameData.getHeight(); y++) {
         for (int x = 0; x < frameData.getWidth(); x++) {
             pixCol = frameData.getColor(x, y);
+
+            if (pixCol.getBrightness() < constantThreshold){
+                pixCol = ofColor(0);
+            } else {
+                pixCol = ofColor(255);
+            }
 
             frameData.setColor(x, y, pixCol);
         }
