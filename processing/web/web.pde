@@ -1,6 +1,6 @@
 import processing.video.*;
 
-ArrayList<PVector> locations = new ArrayList<PVector>();
+ArrayList<Point> locations = new ArrayList<Point>();
 
 Capture cam;
 
@@ -33,16 +33,15 @@ void draw() {
     cam.read();
   }
 
-  cam.loadPixels();
 
   for (int y = 0; y < cam.height; y++) {
     for (int x = 0; x < cam.width; x++) {
       int index = x+y*width;
       color pix = cam.pixels[index];
       float bright = brightness(pix);
-      float prob = map(bright, 0, 255, 0, 1);
+      float prob = map(bright, 0, 255, 0.00001, 0.01);
       if (random(1) < prob) {
-        locations.add(new PVector(x, y));
+        locations.add(new Point(x, y, bright));
       }
     }
   }
@@ -52,11 +51,15 @@ void draw() {
   // without any additional resizing, transformations, or tint.
   //set(0, 0, cam);
 
-  for (PVector pos : locations) {
-    for (PVector other : locations) {
-      float d = dist(pos.x, pos.y, other.x, other.y);
-      if (d > 0) {
-        line(pos.x, pos.y, other.x, other.y);
+  for (Point pos : locations) {
+    for (Point other : locations) {
+      if (pos == other) {
+        continue;
+      }
+      float d = pos.getDist(other);
+
+      if (d < 50) {
+        pos.drawBetween(other);
       }
     }
     //noFill();
